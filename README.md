@@ -74,6 +74,7 @@ Image_Colorization_App
 ├── app.py
 ├── colorize.py
 ├── requirements.txt
+├── runtime.txt
 │
 ├── model
 │   ├── colorization_deploy_v2.prototxt
