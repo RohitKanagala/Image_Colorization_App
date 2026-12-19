@@ -93,6 +93,7 @@ Image_Colorization_App
 | app.py | Streamlit web interface |
 | colorize.py | Deep learning colorization logic |
 | requirements.txt | Python dependencies |
+| runtime.txt | Python runtime version |
 | model/ | Pretrained model files |
 
 ---
