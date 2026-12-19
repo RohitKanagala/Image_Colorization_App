@@ -2,12 +2,10 @@ import streamlit as st
 import cv2
 import numpy as np
 from PIL import Image
+from io import BytesIO
 from colorize import colorize
 
-st.set_page_config(
-    page_title="Image Colorization",
-    layout="centered"
-)
+st.set_page_config(page_title="Image Colorization", layout="centered")
 
 st.title("Black & White Image Colorizer")
 st.write("Drag & Drop or Browse a Black & White Image to Colorize")
@@ -49,5 +47,18 @@ if uploaded is not None:
         with col2:
             st.subheader("Colorized Image")
             st.image(result, use_container_width=True)
+
+        # Convert colorized image into downloadable PNG
+        output_image = Image.fromarray(result)
+
+        buffer = BytesIO()
+        output_image.save(buffer, format="PNG")
+
+        st.download_button(
+            label="Download Colorized Image",
+            data=buffer.getvalue(),
+            file_name="colorized_image.png",
+            mime="image/png"
+        )
 
         st.success("Image colorization completed successfully!")
