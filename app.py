@@ -28,37 +28,31 @@ if uploaded is not None:
 
     if st.button("Colorize Image"):
 
-        with st.spinner("Colorizing your image..."):
+        image_np = np.array(image)
 
-            image_np = np.array(image)
+        image_np = cv2.cvtColor(
+            image_np,
+            cv2.COLOR_RGB2BGR
+        )
 
-            image_np = cv2.cvtColor(
-                image_np,
-                cv2.COLOR_RGB2BGR
-            )
+        result = colorize(image_np)
 
-            result = colorize(image_np)
-
-            result = cv2.cvtColor(
-                result,
-                cv2.COLOR_BGR2RGB
-            )
+        result = cv2.cvtColor(
+            result,
+            cv2.COLOR_BGR2RGB
+        )
 
         with col2:
             st.subheader("Colorized Image")
             st.image(result, use_container_width=True)
 
-        # Convert colorized image into downloadable PNG
-        output_image = Image.fromarray(result)
+            buffer = BytesIO()
+            Image.fromarray(result).save(buffer, format="PNG")
 
-        buffer = BytesIO()
-        output_image.save(buffer, format="PNG")
-
-        st.download_button(
-            label="Download Colorized Image",
-            data=buffer.getvalue(),
-            file_name="colorized_image.png",
-            mime="image/png"
-        )
-
-        st.success("Image colorization completed successfully!")
+            st.download_button(
+                label="Download Image",
+                data=buffer.getvalue(),
+                file_name="colorized_image.png",
+                mime="image/png",
+                use_container_width=True
+            )
